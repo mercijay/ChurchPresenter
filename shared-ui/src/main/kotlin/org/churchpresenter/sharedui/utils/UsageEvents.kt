@@ -121,6 +121,8 @@ enum class UsageEvent(
     SETUP_WIZARD_OPENED_SETTINGS("setupWizardOpenedSettings"),
     SETUP_WIZARD_OPENED_CONVERTER("setupWizardOpenedConverter"),
     SONG_TRANSPOSED("songTransposed"),
+    SONG_UNDO("songUndo"),
+    SONG_REDO("songRedo"),
     REMOTE_ADDED_TO_SCHEDULE("remoteAddedToSchedule"),
     REMOTE_PUT_LIVE("remotePutLive"),
     REMOTE_APPROVED("remoteApproved"),
@@ -132,6 +134,8 @@ enum class UsageEvent(
     SONG_LIBRARY_BULK_EDIT("songLibraryBulkEdit"),
     SONG_LIBRARY_SONGBOOK_CREATED("songLibrarySongbookCreated"),
     SONG_LIBRARY_SONGS_DELETED("songLibrarySongsDeleted"),
+    SONG_LIBRARY_SONGS_DUPLICATED("songLibrarySongsDuplicated"),
+    SONG_LIBRARY_SONGS_EXPORTED("songLibrarySongsExported"),
 
     /**
      * Wick carried out something the operator asked for — a request, a tour, a guess they accepted.

@@ -124,6 +124,12 @@ class SongLibraryState(
         private set
     var lastOutcome by mutableStateOf<SaveOutcome?>(null)
 
+    /** What the last export did, and the folder it copied into, for the footer to report. */
+    var lastExport by mutableStateOf<ExportOutcome?>(null)
+        private set
+    var lastExportFolder by mutableStateOf<File?>(null)
+        private set
+
     /** Each song's measured length by source file, for the songs that have one. */
     val durations: Map<String, Int> by derivedStateOf {
         songs.mapNotNull { song -> typicalSeconds(song)?.let { song.sourceFile to it } }.toMap()
@@ -221,7 +227,71 @@ class SongLibraryState(
         refresh()
     }
 
+    /**
+     * Writes a copy of the song at [sourceFile] under its own file and adds it to the grid.
+     *
+     * The copy is written straight away rather than held as a pending edit: until it has a file
+     * of its own it has no identity, and every edit afterwards is keyed on its path. The original's
+     * file is left alone, and [SongLibrary.writeNew] picks a free name beside it.
+     */
+    suspend fun duplicateSong(sourceFile: String, io: CoroutineDispatcher = Dispatchers.IO) = writing {
+        val song = songOf(sourceFile) ?: return@writing
+        if (!canWrite) {
+            lastOutcome = SaveOutcome(0, listOf(song.title))
+            return@writing
+        }
+        val copy = edits.copyOf(song, " (copy)")
+        // Reported rather than thrown for the same reason as [newSong]: a folder that cannot be
+        // written to is the operator's environment, not a defect, and this runs from a click handler.
+        runCatching { withContext(io) { library.writeNew(copy) } }
+            .onSuccess {
+                edits.add(it)
+                lastOutcome = null
+                onUsage(SongLibraryUsage.SONGS_DUPLICATED, 1)
+            }
+            .onFailure {
+                lastOutcome = SaveOutcome(0, listOf("${copy.title}: ${it.message ?: it::class.simpleName}"))
+            }
+        refresh()
+    }
+
+    /**
+     * Copies every selected song's file into [folder], answering how many went and what failed.
+     *
+     * What is copied is the file on disk: an edit still waiting for Save is not in what is exported.
+     * The outcome and folder are kept on [lastExport]/[lastExportFolder] for the footer to report.
+     */
+    suspend fun exportSelected(folder: File, io: CoroutineDispatcher = Dispatchers.IO): ExportOutcome {
+        val songs = selectedSongs()
+        val outcome = withContext(io) {
+            var copied = 0
+            val errors = mutableListOf<String>()
+            for (song in songs) {
+                val source = File(song.sourceFile)
+                if (!source.exists()) {
+                    errors.add(song.title)
+                    continue
+                }
+                runCatching {
+                    val target = File(folder, source.name)
+                    target.parentFile?.mkdirs()
+                    source.copyTo(target, overwrite = true)
+                }.onSuccess { copied++ }
+                    .onFailure { errors.add("${song.title}: ${it.message ?: it::class.simpleName}") }
+            }
+            ExportOutcome(copied, errors)
+        }
+        lastExport = outcome
+        lastExportFolder = folder
+        if (outcome.copied > 0) onUsage(SongLibraryUsage.SONGS_EXPORTED, outcome.copied)
+        return outcome
+    }
+
+    /** Returns the song at [sourceFile], or null when none matches. */
     fun songOf(sourceFile: String): SongItem? = songs.firstOrNull { it.sourceFile == sourceFile }
+
+    /** How many songs are selected. */
+    val selectedCount: Int get() = selected.size
 
     fun replace(song: SongItem) {
         edits.replace(song)
@@ -370,4 +440,7 @@ class SongLibraryState(
 private const val THIRD_LANGUAGE = 3
 private const val FOURTH_LANGUAGE = 4
 
-enum class SongLibraryUsage { SONGS_SAVED, BULK_EDIT, SONGBOOK_CREATED, SONGS_DELETED }
+enum class SongLibraryUsage { SONGS_SAVED, BULK_EDIT, SONGBOOK_CREATED, SONGS_DELETED, SONGS_DUPLICATED, SONGS_EXPORTED }
+
+/** What happened when selected songs were exported: how many copied, and what failed. */
+data class ExportOutcome(val copied: Int, val errors: List<String>)

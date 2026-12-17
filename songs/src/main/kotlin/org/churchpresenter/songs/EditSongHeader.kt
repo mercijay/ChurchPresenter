@@ -123,7 +123,7 @@ private fun EditSongTitleRow(
             songbooks = songbooks,
             isVisible = isVisible,
             originalSongbook = state.originalSongbook,
-            onSongbookChange = { state.songbook = it },
+            onSongbookChange = { state.editSongbook(it) },
             weight = 1f,
             modifier = Modifier.guideTarget(GuideTargets.SONG_SONGBOOK),
         )
@@ -136,41 +136,41 @@ private fun EditSongDetailsRow(state: EditSongState, tuning: EditSongTuning?) {
         FieldCard(
             label = stringResource(Res.string.song_number),
             value = state.number,
-            onValueChange = { v -> if (v.all { it.isDigit() }) state.number = v },
+            onValueChange = { v -> if (v.all { it.isDigit() }) state.editNumber(v) },
             weight = 0.8f,
             modifier = Modifier.guideTarget(GuideTargets.SONG_NUMBER),
         )
         FieldCard(
             label = stringResource(Res.string.song_alias),
             value = state.alias,
-            onValueChange = { state.alias = it },
+            onValueChange = { state.editAlias(it) },
             weight = 0.8f,
         )
         FieldCard(
             label = stringResource(Res.string.author),
             value = state.author,
-            onValueChange = { state.author = it },
+            onValueChange = { state.editAuthor(it) },
             weight = 1.6f,
             modifier = Modifier.guideTarget(GuideTargets.SONG_AUTHOR),
         )
         FieldCard(
             label = stringResource(Res.string.composer),
             value = state.composer,
-            onValueChange = { state.composer = it },
+            onValueChange = { state.editComposer(it) },
             weight = 1.6f,
             modifier = Modifier.guideTarget(GuideTargets.SONG_COMPOSER),
         )
         FieldCard(
             label = stringResource(Res.string.ccli_number),
             value = state.ccli,
-            onValueChange = { state.ccli = it },
+            onValueChange = { state.editCcli(it) },
             weight = 1f,
             modifier = Modifier.guideTarget(GuideTargets.SONG_CCLI),
         )
         FieldCard(
             label = stringResource(Res.string.tune),
             value = state.tune,
-            onValueChange = { state.tune = it },
+            onValueChange = { state.editTune(it) },
             weight = 0.8f,
             modifier = Modifier.guideTarget(GuideTargets.SONG_TUNE),
         )

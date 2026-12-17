@@ -18,6 +18,13 @@
     <string name="bible_search_mode_auto">Auto</string>
     <string name="bible_search_mode_text">Text</string>
     <string name="bible_search_mode_tooltip">Tap to switch — Auto: jump to references, search everything else. Reference: navigate only. Text: always search verse text.</string>
+    <!-- Getting Started tour hints -->
+    <string name="tour_schedule">This is your service schedule. Drag songs, Bible passages, slides and media here to build your run of show.</string>
+    <string name="tour_songs_tab">The Songs tab holds your song library. Click here to add or edit songs.</string>
+    <string name="tour_new_song">Click here to create a new song for your service.</string>
+    <string name="tour_take">Click Take to show what\u2019s in preview on the screen for everyone to see.</string>
+    <string name="tour_clear">Click Clear to remove everything from the screen.</string>
+    <string name="tour_settings">Settings lets you configure outputs, themes, and more.</string>
     <string name="bible_verse_selection_hint">Ctrl+Click to toggle, Shift+Click for range</string>
     <string name="bible_load_failed_title">This translation could not be read</string>
     <string name="bible_load_failed_partial_title">This translation was only partly readable</string>
@@ -241,6 +248,7 @@
     <string name="menu_tutorial_videos">Tutorial Videos</string>
     <string name="menu_check_for_updates">Check for Updates…</string>
     <string name="menu_keyboard_shortcuts">Keyboard Shortcuts</string>
+    <string name="menu_user_manual">User Manual…</string>
     <string name="shortcut_category_global">Global</string>
     <string name="shortcut_category_bible">Bible Tab</string>
     <string name="shortcut_category_songs">Songs Tab</string>
@@ -410,6 +418,7 @@
     <string name="slate_theme">Slate Theme</string>
     <string name="sand_theme">Sand Theme</string>
     <string name="plum_theme">Plum Theme</string>
+    <string name="sanctuary_theme">Sanctuary Theme</string>
     <string name="custom_theme">Custom Theme</string>
     <string name="menu_customize_theme">Customize Theme…</string>
     <string name="menu_zoom_in">Zoom In</string>
@@ -1422,6 +1431,7 @@
     <string name="songs_empty_choose_folder">Choose folder</string>
     <string name="songs_empty_open_settings">Open Settings</string>
     <string name="songs_empty_folder_dialog">Select Song Folder</string>
+    <string name="songs_no_folder_warning">Choose a songs folder in Settings to save new songs</string>
     <string name="songs_no_match_title">No songs match “%1$s”</string>
     <string name="songs_no_match_body">Nothing in the lyrics either. Check the spelling.</string>
     <string name="songs_no_match_body_lyrics">Check the spelling, or search the lyrics instead.</string>
@@ -1774,6 +1784,7 @@
     <string name="swap_bibles">Swap</string>
     <string name="swap_bibles_hint">Swap primary and secondary Bibles</string>
     <string name="new_song">New Song</string>
+    <string name="paste_from_clipboard">Paste from Clipboard</string>
     <string name="back_to_live">Back to Live</string>
     <string name="line_navigation_hint">Use %1$s to navigate lines, %2$s for verses</string>
 

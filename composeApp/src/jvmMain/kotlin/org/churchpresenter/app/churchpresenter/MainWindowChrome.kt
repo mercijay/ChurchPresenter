@@ -52,7 +52,7 @@ internal fun MainWindowScope.AppMenuBar() {
             onActualSize = { applyUiScale(1f) },
             onAbout = { showAboutDialog = true },
             onContactUs = { showContactDialog = true },
-            onGettingStarted = { showSetupWizard = true },
+            onGettingStarted = { root.showGettingStartedTour() },
             onShowHelper = ::showHelper,
             onStatistics = { showStatisticsDialog = true },
             onConnectToInstance = { showInstanceLinkDialog = true },
@@ -84,6 +84,7 @@ internal fun MainWindowScope.AppMenuBar() {
                 }
             },
             onKeyboardShortcuts = { showKeyboardShortcutsDialog = true },
+            onUserManual = { UrlOpener.launch("https://github.com/ChurchPresenter/ChurchPresenter/blob/main/USER_MANUAL.md") },
             theme = {
                 appSettings = appSettings.copy(theme = it.toString())
                 theme = it

@@ -27,7 +27,11 @@ import org.churchpresenter.theme.ThemeMode
  * by the stage monitor, so the field that sets it is offered only when one is configured.
  */
 @Composable
-fun AppSongEditor(request: SongEditorRequest, theme: ThemeMode, appSettings: AppSettings) {
+fun AppSongEditor(
+    request: SongEditorRequest,
+    theme: ThemeMode,
+    appSettings: AppSettings,
+) {
     EditSongDialog(
         backgroundButton = songEditorBackgroundButton,
         isVisible = request.isVisible,
@@ -47,7 +51,9 @@ fun AppSongEditor(request: SongEditorRequest, theme: ThemeMode, appSettings: App
         onDismiss = request.onDismiss,
         onSave = request.onSave,
         // The editor's own spotlight: Wick's song translation and chords tours ring its controls.
-        windowContent = { content -> GuideSpotlightHost(Modifier.fillMaxSize()) { content() } },
+        windowContent = { content ->
+            GuideSpotlightHost(Modifier.fillMaxSize()) { content() }
+        },
     )
 }
 

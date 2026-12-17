@@ -104,7 +104,7 @@ internal fun EditSongOrderColumn(state: EditSongState, sections: EditSongSection
     val custom = state.order.isNotEmpty()
     val effective = state.order.ifEmpty { sections.defaultOrder }
     // Removing the last section leaves the order empty, which is the default rather than nothing.
-    val setOrder: (List<String>) -> Unit = { state.order = it }
+    val setOrder: (List<String>) -> Unit = { state.editOrder(it) }
 
     Column(
         modifier = modifier.width(ORDER_COLUMN_WIDTH).fillMaxHeight()
@@ -269,7 +269,7 @@ private fun PresetsButton(state: EditSongState, sections: EditSongSections) {
                 val sequence = preset.keys.ifEmpty { sections.defaultOrder }
                 MenuItem(
                     label = presetName(preset.kind),
-                    onClick = { state.order = preset.keys; open = false },
+                    onClick = { state.editOrder(preset.keys); open = false },
                     supporting = sequenceOf(sections, sequence),
                     selected = selected,
                 )
@@ -406,8 +406,9 @@ private fun OrderPreviewSections(state: EditSongState, sections: EditSongSection
                         key = key,
                         cue = state.sectionNotes[key].orEmpty(),
                         onCueChange = { cue ->
-                            state.sectionNotes = if (cue.isEmpty()) state.sectionNotes - key
+                            val newNotes = if (cue.isEmpty()) state.sectionNotes - key
                             else state.sectionNotes + (key to cue)
+                            state.editSectionNotes(newNotes)
                         },
                         modifier = Modifier.padding(start = 26.dp),
                     )

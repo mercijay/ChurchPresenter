@@ -66,6 +66,6 @@ internal class EditorBackgroundButtonState(
     }
 
     override fun setScope(index: Int) {
-        state.backgroundScope = index
+        state.editBackgroundScope(index)
     }
 }

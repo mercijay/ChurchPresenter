@@ -19,6 +19,8 @@ fun songLibraryUsageEvent(usage: SongLibraryUsage): UsageEvent = when (usage) {
     SongLibraryUsage.BULK_EDIT -> UsageEvent.SONG_LIBRARY_BULK_EDIT
     SongLibraryUsage.SONGBOOK_CREATED -> UsageEvent.SONG_LIBRARY_SONGBOOK_CREATED
     SongLibraryUsage.SONGS_DELETED -> UsageEvent.SONG_LIBRARY_SONGS_DELETED
+    SongLibraryUsage.SONGS_DUPLICATED -> UsageEvent.SONG_LIBRARY_SONGS_DUPLICATED
+    SongLibraryUsage.SONGS_EXPORTED -> UsageEvent.SONG_LIBRARY_SONGS_EXPORTED
 }
 
 fun converterEvent(sourceId: String): UsageEvent? = when (sourceId) {

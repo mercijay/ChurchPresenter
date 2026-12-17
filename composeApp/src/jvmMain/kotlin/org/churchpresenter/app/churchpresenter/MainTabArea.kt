@@ -16,6 +16,7 @@ import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Tune
 import androidx.compose.material.icons.filled.Wallpaper
@@ -133,7 +134,6 @@ private fun TabBar(tabBar: TabBarState, actions: TabBarActions) {
         Tooltip(text = stringResource(Res.string.background)) {
             FlatIconButton(
                 icon = rememberVectorPainter(Icons.Default.Wallpaper),
-                // Written out: Wick's catalog reads a tagged control's label from its own call.
                 contentDescription = stringResource(Res.string.background),
                 onClick = actions.onShowBackgroundSettings,
                 modifier = Modifier.size(TOOLBAR_KEY_SIZE).guideTarget(GuideTargets.BACKGROUND_BUTTON),
@@ -162,7 +162,6 @@ private fun TabVisibilityMenu(hiddenTabs: Set<String>, onToggleTabHidden: (Tabs)
                 contentDescription = name,
                 onClick = { showTabVisibilityMenu = true },
                 modifier = Modifier.size(TOOLBAR_KEY_SIZE),
-                // Accent while its menu is open, so the open one can still be told apart.
                 tone = if (showTabVisibilityMenu) IconTone.Accent else IconTone.Plain,
             )
         }
@@ -191,3 +190,5 @@ private fun TabVisibilityMenu(hiddenTabs: Set<String>, onToggleTabHidden: (Tabs)
         }
     }
 }
+
+

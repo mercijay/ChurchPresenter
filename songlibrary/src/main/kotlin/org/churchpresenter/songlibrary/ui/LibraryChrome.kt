@@ -5,6 +5,7 @@ import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.RowScope
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
@@ -39,6 +40,10 @@ import org.churchpresenter.songlibrary.generated.resources.columns_always
 import org.churchpresenter.songlibrary.generated.resources.columns_show_all
 import org.churchpresenter.songlibrary.generated.resources.delete
 import org.churchpresenter.songlibrary.generated.resources.done
+import org.churchpresenter.songlibrary.generated.resources.export_copied
+import org.churchpresenter.songlibrary.generated.resources.export_failed
+import org.churchpresenter.songlibrary.generated.resources.export_select_folder
+import org.churchpresenter.songlibrary.generated.resources.export_selected
 import org.churchpresenter.songlibrary.generated.resources.loading
 import org.churchpresenter.songlibrary.generated.resources.new_song
 import org.churchpresenter.songlibrary.generated.resources.no_song_folder
@@ -63,6 +68,7 @@ import org.churchpresenter.hosanna.composables.model.MenuEntry
 import org.churchpresenter.icons.generated.resources.Res as IconRes
 import org.churchpresenter.icons.generated.resources.ic_add
 import org.churchpresenter.icons.generated.resources.ic_edit
+import org.churchpresenter.icons.generated.resources.ic_save
 import org.churchpresenter.songlibrary.generated.resources.clear_search
 import org.jetbrains.compose.resources.painterResource
 import androidx.compose.ui.graphics.vector.rememberVectorPainter
@@ -71,6 +77,7 @@ import androidx.compose.runtime.setValue
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.ui.draw.clip
+import org.churchpresenter.sharedui.filechooser.FileChooser
 import org.churchpresenter.theme.AppTheme
 
 // The frame around the table: the header and its filters, the selection bar, the footer.
@@ -108,6 +115,23 @@ internal fun LibraryHeader(state: SongLibraryState, io: CoroutineDispatcher, onN
                 // Disabled without a songs folder rather than left to fail: every path built from
                 // an unset folder aims at the filesystem root, which the OS refuses.
                 enabled = !state.isWriting && state.canWrite,
+            )
+            val exportTitle = stringResource(Res.string.export_select_folder, state.selectedCount)
+            StandardButton(
+                text = stringResource(Res.string.export_selected),
+                onClick = {
+                    scope.launch {
+                        val folder = FileChooser.platformInstance.chooseSingle(
+                            path = null,
+                            filters = emptyList(),
+                            title = exportTitle,
+                            selectDirectory = true,
+                        ) ?: return@launch
+                        state.exportSelected(folder.toFile(), io)
+                    }
+                },
+                icon = painterResource(IconRes.drawable.ic_save),
+                enabled = state.selectedCount > 0 && !state.isWriting,
             )
         }
         Hairline()
@@ -198,6 +222,7 @@ internal fun LibraryFooter(state: SongLibraryState, io: CoroutineDispatcher, onC
                     overflow = TextOverflow.Ellipsis,
                 )
             }
+            ExportStatus(state)
             Spacer(Modifier.weight(1f))
             val scope = rememberCoroutineScope()
             StandardButton(
@@ -222,6 +247,34 @@ internal fun LibraryFooter(state: SongLibraryState, io: CoroutineDispatcher, onC
                 )
             }
         }
+    }
+}
+
+/** What the last export copied, and what it could not, so the operator hears back about it. */
+@Composable
+private fun RowScope.ExportStatus(state: SongLibraryState) {
+    val scheme = AppTheme.colors
+    val export = state.lastExport ?: return
+    val folder = state.lastExportFolder ?: return
+    if (export.copied > 0) {
+        Text(
+            stringResource(Res.string.export_copied, export.copied, folder.absolutePath),
+            style = LibraryType.small,
+            color = scheme.success,
+            maxLines = 1,
+            overflow = TextOverflow.Ellipsis,
+            modifier = Modifier.weight(1f, fill = false),
+        )
+    }
+    if (export.errors.isNotEmpty()) {
+        Text(
+            stringResource(Res.string.export_failed, export.errors.size, export.errors.joinToString("; ")),
+            style = LibraryType.small,
+            color = scheme.error,
+            maxLines = 1,
+            overflow = TextOverflow.Ellipsis,
+            modifier = Modifier.weight(1f, fill = false),
+        )
     }
 }
 

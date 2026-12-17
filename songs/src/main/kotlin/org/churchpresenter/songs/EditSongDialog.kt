@@ -39,6 +39,7 @@ import org.churchpresenter.strings.generated.resources.new_song
 import org.churchpresenter.strings.generated.resources.save
 import org.churchpresenter.strings.generated.resources.song_stats
 import org.churchpresenter.strings.generated.resources.song_typical_live
+import org.churchpresenter.strings.generated.resources.songs_no_folder_warning
 import org.churchpresenter.theme.ThemeMode
 import org.jetbrains.compose.resources.stringResource
 import org.churchpresenter.sharedui.utils.rememberCenteredDialogState
@@ -235,12 +236,14 @@ fun EditSongContent(
                 }
 
                 HorizontalDivider(color = AppTheme.colors.outlineVariant)
-                EditSongComments(notes = state.notes, onNotesChange = { state.notes = it })
+                EditSongComments(notes = state.notes, onNotesChange = { state.editNotes(it) })
                 HorizontalDivider(color = AppTheme.colors.outlineVariant)
 
                 EditSongFooter(
                     stats = rememberSongStats(state.paneValue.text),
                     typicalSeconds = typicalSeconds,
+                    appSettings = appSettings,
+                    isNewSong = isNewSong,
                     // A new song needs a title; with no song book it is kept at the top of the folder.
                     saveEnabled = !isDuplicate && (!isNewSong || state.title.isNotBlank()),
                     onDismiss = onDismiss,
@@ -333,7 +336,8 @@ private fun EditSongChordPreview(state: EditSongState, showChords: Boolean, modi
 }
 
 /**
- * The dialog's footer: what the song adds up to, and the two buttons.
+ * The dialog's footer: what the song adds up to, and the two buttons. If a new song has no storage
+ * folder set, Save is disabled and a warning is shown.
  *
  * [typicalSeconds] is how long this song usually stays on screen, measured from the times it has
  * been presented — absent until there are enough readings to mean anything, and then shown beside
@@ -343,10 +347,15 @@ private fun EditSongChordPreview(state: EditSongState, showChords: Boolean, modi
 private fun EditSongFooter(
     stats: SongStats,
     typicalSeconds: Int?,
+    appSettings: AppSettings?,
+    isNewSong: Boolean,
     saveEnabled: Boolean,
     onDismiss: () -> Unit,
     onSave: () -> Unit,
 ) {
+    // Only when the app's settings are at hand: a host that passes none (previews, tests) cannot
+    // know whether a folder is set, and saving there is not this footer's to refuse.
+    val storageDirEmpty = isNewSong && appSettings?.songSettings?.storageDirectory?.isBlank() == true
     Row(
         modifier = Modifier
             .fillMaxWidth()
@@ -364,6 +373,14 @@ private fun EditSongFooter(
             color = AppTheme.colors.onSurfaceVariant,
             modifier = Modifier.weight(1f),
         )
+        if (storageDirEmpty) {
+            Text(
+                text = stringResource(Res.string.songs_no_folder_warning),
+                style = AppTheme.typography.caption,
+                color = AppTheme.colors.error,
+                modifier = Modifier.padding(end = 8.dp),
+            )
+        }
         StandardButton(
             text = stringResource(Res.string.cancel),
             onClick = onDismiss,
@@ -373,7 +390,7 @@ private fun EditSongFooter(
             text = stringResource(Res.string.save),
             onClick = onSave,
             modifier = Modifier.guideTarget(GuideTargets.SONG_SAVE),
-            enabled = saveEnabled,
+            enabled = saveEnabled && !storageDirEmpty,
         )
     }
 }

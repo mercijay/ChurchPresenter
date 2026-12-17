@@ -123,6 +123,11 @@ import androidx.compose.runtime.mutableIntStateOf
 import org.churchpresenter.hosanna.composables.button.StandardButton
 import org.churchpresenter.hosanna.composables.model.ButtonIntent
 import org.churchpresenter.theme.AppTheme
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.withContext
+import org.churchpresenter.icons.generated.resources.ic_content_paste
+import org.churchpresenter.sharedui.utils.SystemClipboard
+import org.churchpresenter.strings.generated.resources.paste_from_clipboard
 
 /**
  * The lyrics panel down the right of the Songs tab.
@@ -313,6 +318,8 @@ private fun LyricsActionBar(
     val editSongStr    = stringResource(Res.string.edit_song)
     val goLiveStr      = stringResource(Res.string.go_live)
     val addScheduleStr = stringResource(Res.string.add_to_schedule)
+    val pasteStr       = stringResource(Res.string.paste_from_clipboard)
+    val scope = rememberCoroutineScope()
 
     FlowRow(
         // Same inset and the same minimum height as the search row opposite it, so the two top
@@ -384,6 +391,30 @@ private fun LyricsActionBar(
                 modifier = Modifier.guideTarget(GuideTargets.NEW_SONG),
                 hierarchy = ButtonHierarchy.Primary,
                 intent = ButtonIntent.Warning,
+            )
+        }
+
+        // Paste from clipboard: a new song from lyrics copied off a web page. Opens the same New
+        // Song editor, filled in, so it is checked and saved like any other song. The clipboard is
+        // an OS-wide lock another program can hold, so it is read off the event thread.
+        Tooltip(text = pasteStr) {
+            IconButton(
+                icon = painterResource(IconRes.drawable.ic_content_paste),
+                contentDescription = pasteStr,
+                onClick = {
+                    scope.launch {
+                        val text = withContext(Dispatchers.IO) { SystemClipboard.paste() }
+                        val song = songFromPastedText(text.orEmpty())
+                        if (song != null) {
+                            dialogs.createNew(song)
+                        } else {
+                            // Clipboard empty or unreadable — silent; the button does nothing
+                        }
+                        tabFocusRequester.requestFocus()
+                    }
+                },
+                hierarchy = ButtonHierarchy.Primary,
+                intent = ButtonIntent.Neutral,
             )
         }
 

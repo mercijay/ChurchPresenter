@@ -1,7 +1,9 @@
 package org.churchpresenter.songs
 
 import org.churchpresenter.hosanna.composables.feedback.Tooltip
+import org.churchpresenter.hosanna.composables.button.FlatIconButton
 import org.churchpresenter.hosanna.composables.model.SwitchLayout
+import org.churchpresenter.hosanna.composables.model.IconTone
 import org.churchpresenter.hosanna.composables.selection.Switch
 import org.churchpresenter.hosanna.composables.chip.ActionChip
 import org.churchpresenter.hosanna.composables.model.ChipSize
@@ -10,6 +12,9 @@ import org.churchpresenter.songchords.SecondVoice
 import androidx.compose.foundation.ExperimentalFoundationApi
 import org.churchpresenter.sharedui.guide.GuideTargets
 import org.churchpresenter.sharedui.guide.guideTarget
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.filled.Undo
+import androidx.compose.material.icons.filled.Redo
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -17,6 +22,7 @@ import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.ExperimentalLayoutApi
 import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import org.churchpresenter.hosanna.composables.surface.Panel
@@ -29,6 +35,7 @@ import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.vector.rememberVectorPainter
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
@@ -65,6 +72,8 @@ import org.churchpresenter.songchords.VoiceKey
 import org.churchpresenter.sharedui.composables.ColorPickerDialog
 import org.churchpresenter.strings.generated.resources.song_insert_third_voice_hint
 import org.churchpresenter.strings.generated.resources.song_language_names_where
+import org.churchpresenter.strings.generated.resources.tooltip_redo_unbound
+import org.churchpresenter.strings.generated.resources.tooltip_undo_unbound
 import org.jetbrains.compose.resources.stringResource
 import org.churchpresenter.theme.AppTheme
 
@@ -141,11 +150,11 @@ internal fun EditSongToolbar(
         PaneTabRow {
             val primaryName = names[0].trim()
                 .ifBlank { stringResource(Res.string.song_pane_lyrics) }
-            PaneTab(primaryName, state.pane == 0) { state.pane = 0 }
+            PaneTab(primaryName, state.pane == 0) { state.editPane(0) }
             repeat(state.visibleTranslations) { index ->
                 val paneLabel = translationPaneLabel(index, state.languageName(index, names))
                 PaneTab(paneLabel, state.pane == index + 1) {
-                    state.pane = index + 1
+                    state.editPane(index + 1)
                 }
             }
             if (state.visibleTranslations < MAX_SONG_EXTRA_TRANSLATIONS) {
@@ -169,7 +178,40 @@ internal fun EditSongToolbar(
                     EditorBackgroundButtonState(state, sectionSlots, scopeNames, onApplyBackgroundToSongbook),
                 )
             }
+            UndoRedoButtons(state)
             ChordsToggle(on = showChords, onToggle = onToggleChords)
+        }
+    }
+}
+
+/** Undo and Redo buttons for the song editor — one tap to take a change back or re-apply it. */
+@Composable
+private fun UndoRedoButtons(state: EditSongState) {
+    val undo = stringResource(Res.string.tooltip_undo_unbound)
+    val redo = stringResource(Res.string.tooltip_redo_unbound)
+    Row(
+        modifier = Modifier.fillMaxWidth(),
+        horizontalArrangement = Arrangement.spacedBy(4.dp),
+        verticalAlignment = Alignment.CenterVertically,
+    ) {
+        Spacer(modifier = Modifier.weight(1f))
+        Tooltip(text = undo) {
+            FlatIconButton(
+                icon = rememberVectorPainter(Icons.Default.Undo),
+                contentDescription = undo,
+                onClick = { state.undo() },
+                enabled = state.canUndo,
+                tone = if (state.canUndo) IconTone.Plain else IconTone.Dimmed,
+            )
+        }
+        Tooltip(text = redo) {
+            FlatIconButton(
+                icon = rememberVectorPainter(Icons.Default.Redo),
+                contentDescription = redo,
+                onClick = { state.redo() },
+                enabled = state.canRedo,
+                tone = if (state.canRedo) IconTone.Plain else IconTone.Dimmed,
+            )
         }
     }
 }

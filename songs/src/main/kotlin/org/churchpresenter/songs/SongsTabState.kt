@@ -22,13 +22,28 @@ internal class SongDialogRequests {
     var creatingNew by mutableStateOf(false)
         private set
 
+    /**
+     * The song a New Song editor opens with instead of the blank template — what a paste fills in.
+     * Cleared when the editor closes, so the next New Song starts blank again.
+     */
+    var newSongTemplate by mutableStateOf<SongItem?>(null)
+        private set
+
     fun edit(song: SongItem?) { editing = song }
     fun delete(song: SongItem?) { deleting = song }
-    fun createNew() { creatingNew = true }
+
+    /** Opens the New Song editor, on [template] when one is given. */
+    fun createNew(template: SongItem? = null) {
+        newSongTemplate = template
+        creatingNew = true
+    }
 
     fun closeEditor() { editing = null }
     fun closeDelete() { deleting = null }
-    fun closeNew() { creatingNew = false }
+    fun closeNew() {
+        creatingNew = false
+        newSongTemplate = null
+    }
 }
 
 /**

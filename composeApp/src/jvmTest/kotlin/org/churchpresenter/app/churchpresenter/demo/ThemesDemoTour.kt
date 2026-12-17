@@ -161,6 +161,7 @@ private val LIGHT_THEMES = listOf(
     ThemeStop(ThemeMode.ROSE, "rose", "Rose", "A warm, pinkish gray"),
     ThemeStop(ThemeMode.SLATE, "slate", "Slate", "Cool blue-gray"),
     ThemeStop(ThemeMode.SAND, "sand", "Sand", "A warm, light taupe"),
+    ThemeStop(ThemeMode.SANCTUARY, "sanctuary", "Sanctuary", "Warm amber for projection rooms"),
 )
 private val DARK_THEMES = listOf(
     ThemeStop(ThemeMode.DARK, "dark", "Dark", "Classic neutral dark"),

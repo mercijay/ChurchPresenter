@@ -11,6 +11,7 @@ import org.churchpresenter.strings.generated.resources.mocha_theme
 import org.churchpresenter.strings.generated.resources.ocean_theme
 import org.churchpresenter.strings.generated.resources.plum_theme
 import org.churchpresenter.strings.generated.resources.rose_theme
+import org.churchpresenter.strings.generated.resources.sanctuary_theme
 import org.churchpresenter.strings.generated.resources.sand_theme
 import org.churchpresenter.strings.generated.resources.slate_theme
 import org.churchpresenter.strings.generated.resources.studio_theme
@@ -46,6 +47,7 @@ fun themeDisplayName(mode: ThemeMode): String = stringResource(
         ThemeMode.STUDIO -> Res.string.studio_theme
         ThemeMode.SLATE -> Res.string.slate_theme
         ThemeMode.SAND -> Res.string.sand_theme
+        ThemeMode.SANCTUARY -> Res.string.sanctuary_theme
         ThemeMode.PLUM -> Res.string.plum_theme
         ThemeMode.CUSTOM -> Res.string.custom_theme
     }

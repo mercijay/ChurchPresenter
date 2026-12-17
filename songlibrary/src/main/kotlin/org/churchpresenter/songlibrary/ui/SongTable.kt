@@ -61,6 +61,7 @@ import org.churchpresenter.songlibrary.generated.resources.column_song_book
 import org.churchpresenter.songlibrary.generated.resources.column_title
 import org.churchpresenter.songlibrary.generated.resources.column_tune
 import org.churchpresenter.songlibrary.generated.resources.delete_song
+import org.churchpresenter.songlibrary.generated.resources.duplicate_song
 import org.churchpresenter.songlibrary.generated.resources.edit_song
 import org.churchpresenter.songlibrary.generated.resources.empty_title
 import org.churchpresenter.songlibrary.generated.resources.library_empty
@@ -72,6 +73,7 @@ import org.churchpresenter.hosanna.composables.model.ButtonHierarchy
 import org.churchpresenter.hosanna.composables.model.ButtonIntent
 import org.churchpresenter.icons.generated.resources.Res as IconRes
 import org.churchpresenter.icons.generated.resources.ic_edit
+import org.churchpresenter.icons.generated.resources.ic_copy
 import org.churchpresenter.icons.generated.resources.ic_delete
 import org.churchpresenter.songlibrary.generated.resources.select_all_songs
 import org.churchpresenter.songlibrary.generated.resources.select_song
@@ -89,6 +91,7 @@ internal fun SongTable(
     modifier: Modifier = Modifier,
     onCompareRow: (SongItem) -> Unit,
     onEditRow: ((SongItem) -> Unit)?,
+    onDuplicateRow: (SongItem) -> Unit,
     onDeleteRow: (SongItem) -> Unit,
     onNewBook: () -> Unit,
 ) {
@@ -119,6 +122,7 @@ internal fun SongTable(
                             scroll = scroll,
                             onCompare = { onCompareRow(song) },
                             onEdit = onEditRow?.let { { it(song) } },
+                            onDuplicate = { onDuplicateRow(song) },
                             onDelete = { onDeleteRow(song) },
                             onNewBook = onNewBook,
                         )
@@ -238,6 +242,7 @@ private fun SongRow(
     scroll: ScrollState,
     onCompare: () -> Unit,
     onEdit: (() -> Unit)?,
+    onDuplicate: (() -> Unit)?,
     onDelete: () -> Unit,
     onNewBook: () -> Unit,
 ) {
@@ -306,6 +311,14 @@ private fun SongRow(
                             stringResource(Res.string.edit_song),
                             ButtonIntent.Default,
                             onEdit,
+                        )
+                    }
+                    if (onDuplicate != null) {
+                        RowAction(
+                            painterResource(IconRes.drawable.ic_copy),
+                            stringResource(Res.string.duplicate_song),
+                            ButtonIntent.Default,
+                            onDuplicate,
                         )
                     }
                     RowAction(

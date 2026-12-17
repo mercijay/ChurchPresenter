@@ -166,34 +166,34 @@ fun Typography.withFontFamily(family: FontFamily): Typography = copy(
  * that shape: adding one without these two roles silently falls back to the baseline lavender again.
  */
 
-// Light theme colors — neutral grey palette
+// Light theme colors — modern church blue palette
 private val LightColorScheme = lightColorScheme(
-    primary = Color(0xFF4A5568),           // muted slate-grey
+    primary = Color(0xFF1D4ED8),           // vibrant church blue
     onPrimary = Color.White,
-    primaryContainer = Color(0xFFDDE1E7),  // light grey-blue container
-    onPrimaryContainer = Color(0xFF1A202C),
-    secondary = Color(0xFF607D8B),         // blue-grey accent
+    primaryContainer = Color(0xFFDBEAFE),  // light blue container
+    onPrimaryContainer = Color(0xFF1E3A8A),
+    secondary = Color(0xFF059669),         // emerald green accent
     onSecondary = Color.White,
-    secondaryContainer = Color(0xFFCFD8DC),
-    onSecondaryContainer = Color(0xFF263238),
-    tertiary = Color(0xFF78909C),          // lighter blue-grey
+    secondaryContainer = Color(0xFFD1FAE5),
+    onSecondaryContainer = Color(0xFF064E3B),
+    tertiary = Color(0xFF6366F1),          // indigo accent
     onTertiary = Color.White,
     error = Color(0xFFB00020),
     onError = Color.White,
     errorContainer = Color(0xFFFDE7E7),
     onErrorContainer = Color(0xFF790000),
-    background = Color(0xFFF4F4F5),        // very light grey, no blue tint
-    onBackground = Color(0xFF1A1A1A),
-    surface = Color(0xFFEFEFF1),           // neutral light grey surface
-    onSurface = Color(0xFF1A1A1A),
-    surfaceVariant = Color(0xFFE2E2E5),    // slightly darker grey, no purple
-    onSurfaceVariant = Color(0xFF44444A),
-    surfaceContainer = Color(0xFFF9F9FA),
-    surfaceContainerHigh = Color(0xFFEDEDEE),
-    outline = Color(0xFF8A8A94),
-    outlineVariant = Color(0xFFCCCCD0),
+    background = Color(0xFFF8FAFC),        // clean off-white
+    onBackground = Color(0xFF0F172A),
+    surface = Color(0xFFF1F5F9),           // light grey-blue surface
+    onSurface = Color(0xFF0F172A),
+    surfaceVariant = Color(0xFFE2E8F0),    // slightly darker blue-grey
+    onSurfaceVariant = Color(0xFF334155),
+    surfaceContainer = Color(0xFFFAFBFC),
+    surfaceContainerHigh = Color(0xFFEDEEF0),
+    outline = Color(0xFF94A3B8),
+    outlineVariant = Color(0xFFCBD5E1),
     // Custom colors for buttons
-    inverseSurface = Color(0xFF4CAF50),    // Success button background
+    inverseSurface = Color(0xFF10B981),    // Success button background
     inverseOnSurface = Color.White,        // Success button text
 )
 
@@ -483,33 +483,33 @@ internal val RoseSemanticColors = SemanticColors(
     dropIndicator = Color(0xFF2A78D6),
 )
 
-// Dark theme colors — classic neutral dark
+// Dark theme colors — deep navy with bright accents
 private val DarkColorScheme = darkColorScheme(
-    primary = Color(0xFF90CAF9),
-    onPrimary = Color(0xFF003258),
-    primaryContainer = Color(0xFF004881),
-    onPrimaryContainer = Color(0xFFD1E4FF),
-    secondary = Color(0xFF4DB6AC),
-    onSecondary = Color(0xFF003D36),
-    secondaryContainer = Color(0xFF005B4F),
-    onSecondaryContainer = Color(0xFF70F0DD),
-    tertiary = Color(0xFFE1BEE7),
-    onTertiary = Color(0xFF4A148C),
-    error = Color(0xFFF44336),
+    primary = Color(0xFF60A5FA),
+    onPrimary = Color(0xFF001A45),
+    primaryContainer = Color(0xFF1D4ED8),
+    onPrimaryContainer = Color(0xFFDBEAFE),
+    secondary = Color(0xFF10B981),
+    onSecondary = Color(0xFF002218),
+    secondaryContainer = Color(0xFF059669),
+    onSecondaryContainer = Color(0xFFD1FAE5),
+    tertiary = Color(0xFF818CF8),
+    onTertiary = Color(0xFF1E1B4B),
+    error = Color(0xFFF87171),
     onError = Color.White,
-    errorContainer = Color(0xFFD32F2F),
+    errorContainer = Color(0xFFB91C1C),
     onErrorContainer = Color.White,
-    background = Color(0xFF10131A),
-    onBackground = Color(0xFFE6E1E5),
-    surface = Color(0xFF1E1E1E),
-    onSurface = Color(0xFFE6E1E5),
-    surfaceVariant = Color(0xFF49454F),
-    onSurfaceVariant = Color(0xFFCAC4D0),
-    surfaceContainer = Color(0xFF2E2E2E),
-    surfaceContainerHigh = Color(0xFF363636),
-    outline = Color(0xFF938F99),
-    outlineVariant = Color(0xFF49454F),
-    inverseSurface = Color(0xFF66BB6A),
+    background = Color(0xFF0F172A),
+    onBackground = Color(0xFFF8FAFC),
+    surface = Color(0xFF1E293B),
+    onSurface = Color(0xFFF8FAFC),
+    surfaceVariant = Color(0xFF334155),
+    onSurfaceVariant = Color(0xFFCBD5E1),
+    surfaceContainer = Color(0xFF273549),
+    surfaceContainerHigh = Color(0xFF303D54),
+    outline = Color(0xFF64748B),
+    outlineVariant = Color(0xFF334155),
+    inverseSurface = Color(0xFF34D399),
     inverseOnSurface = Color.Black,
 )
 
@@ -1120,6 +1120,87 @@ internal val PlumSemanticColors = SemanticColors(
     dropIndicator = Color(0xFF7FB4F0),
 )
 
+// Sanctuary theme — warm amber/gold, designed for church projection environments.
+// High-contrast warm tones that remain legible when projected onto a screen in a lit room.
+private val SanctuaryColorScheme = lightColorScheme(
+    primary = Color(0xFFB45309),           // warm amber
+    onPrimary = Color.White,
+    primaryContainer = Color(0xFFFDEFD1),  // light amber container
+    onPrimaryContainer = Color(0xFF451A03),
+    secondary = Color(0xFFC2410C),         // burnt orange accent
+    onSecondary = Color.White,
+    secondaryContainer = Color(0xFFFED7AA),
+    onSecondaryContainer = Color(0xFF431407),
+    tertiary = Color(0xFFD97706),          // gold accent
+    onTertiary = Color.White,
+    error = Color(0xFFB00020),
+    onError = Color.White,
+    errorContainer = Color(0xFFFDE7E7),
+    onErrorContainer = Color(0xFF790000),
+    background = Color(0xFFFDF4E3),        // warm cream
+    onBackground = Color(0xFF3E1C04),
+    surface = Color(0xFFFBE7C2),           // warm surface
+    onSurface = Color(0xFF3E1C04),
+    surfaceVariant = Color(0xFFFDE6B3),    // slightly darker warm
+    onSurfaceVariant = Color(0xFF5C2E0A),
+    surfaceContainer = Color(0xFFFFF3D9),
+    surfaceContainerHigh = Color(0xFFFDE0A5),
+    outline = Color(0xFF9C4A14),
+    outlineVariant = Color(0xFFFBDA9B),
+    // Custom colors for buttons
+    inverseSurface = Color(0xFF10B981),    // Success button background
+    inverseOnSurface = Color.White,        // Success button text
+)
+
+// Sanctuary theme -- the roles Material has no name for (see [SemanticColors]).
+internal val SanctuarySemanticColors = SemanticColors(
+    success = Color(0xFF15803D),
+    onSuccess = Color(0xFFFFFFFF),
+    successContainer = Color(0xFFD1FAE5),
+    onSuccessContainer = Color(0xFF064E3B),
+    warning = Color(0xFFB45309),
+    onWarning = Color(0xFFFFFFFF),
+    warningContainer = Color(0xFFFEF08A),
+    onWarningContainer = Color(0xFF451A03),
+    info = Color(0xFF1D4ED8),
+    favorite = Color(0xFFC2410C),
+    live = Color(0xFFDC2626),
+    onLive = Color(0xFFFFFFFF),
+    onSurfaceFaint = Color(0xFF9A3412),
+    disabledContainer = Color(0xFFFEF3E2),
+    onDisabled = Color(0xFFA86B43),
+    marker = Color(0xFFC2410C),
+    hebrew = Color(0xFFB45309),
+    greek = Color(0xFF1D4ED8),
+    chordVerse = Color(0xFFB45309),
+    chordChorus = Color(0xFF7B3FA6),
+    chordBridge = Color(0xFF13704C),
+    chordTag = Color(0xFF9E3B26),
+    chordIntro = Color(0xFF4F6B8A),
+    chordVoice = Color(0xFF15777D),
+    chordOther = Color(0xFF666B74),
+    contentBible = Color(0xFF1D4ED8),
+    contentSongs = Color(0xFF6A4FC4),
+    contentPictures = Color(0xFF158A76),
+    contentLowerThird = Color(0xFFC2410C),
+    contentPresentation = Color(0xFFB23F70),
+    contentMedia = Color(0xFF1D78B4),
+    contentCalendar = Color(0xFFDC2626),
+    contentSchedule = Color(0xFF15803D),
+    contentAnnouncement = Color(0xFFA855F7),
+    override = Color(0xFFB45309),
+    overrideContainer = Color(0xFFFEF08A),
+    onOverrideContainer = Color(0xFF451A03),
+    inherited = Color(0xFFE7D5C0),
+    targetContainer = Color(0xFFE3EEFB),
+    onTargetContainer = Color(0xFF1F4F8A),
+    adjustHandle = Color(0xFF90CAF9),
+    onAdjustHandle = Color(0xFF003258),
+    adjustAccent = Color(0xFFFFB74D),
+    onAdjustAccent = Color(0xFF3A2600),
+    dropIndicator = Color(0xFF2A78D6),
+)
+
 /**
  * Whether a theme paints a light ground.
  *
@@ -1130,8 +1211,10 @@ internal val PlumSemanticColors = SemanticColors(
  */
 fun ThemeMode.isLightTheme(): Boolean? = when (this) {
     ThemeMode.SYSTEM, ThemeMode.CUSTOM -> null
-    ThemeMode.LIGHT, ThemeMode.WARM, ThemeMode.OCEAN, ThemeMode.ROSE, ThemeMode.SLATE, ThemeMode.SAND -> true
-    ThemeMode.DARK, ThemeMode.MIDNIGHT, ThemeMode.FOREST, ThemeMode.MOCHA, ThemeMode.STUDIO, ThemeMode.PLUM -> false
+    ThemeMode.LIGHT, ThemeMode.WARM, ThemeMode.OCEAN, ThemeMode.ROSE, ThemeMode.SLATE, ThemeMode.SAND,
+        ThemeMode.SANCTUARY -> true
+    ThemeMode.DARK, ThemeMode.MIDNIGHT, ThemeMode.FOREST, ThemeMode.MOCHA, ThemeMode.STUDIO,
+        ThemeMode.PLUM -> false
 }
 
 /**
@@ -1159,6 +1242,7 @@ fun colorSchemeFor(
     ThemeMode.STUDIO -> StudioColorScheme
     ThemeMode.SLATE -> SlateColorScheme
     ThemeMode.SAND -> SandColorScheme
+    ThemeMode.SANCTUARY -> SanctuaryColorScheme
     ThemeMode.PLUM -> PlumColorScheme
     ThemeMode.CUSTOM -> customColorScheme(custom)
 }
@@ -1175,6 +1259,7 @@ fun semanticColorsFor(themeMode: ThemeMode, scheme: ColorScheme): SemanticColors
     ThemeMode.ROSE -> RoseSemanticColors
     ThemeMode.SLATE -> SlateSemanticColors
     ThemeMode.SAND -> SandSemanticColors
+    ThemeMode.SANCTUARY -> SanctuarySemanticColors
     ThemeMode.DARK -> DarkSemanticColors
     ThemeMode.STUDIO -> StudioSemanticColors
     ThemeMode.MIDNIGHT -> MidnightSemanticColors

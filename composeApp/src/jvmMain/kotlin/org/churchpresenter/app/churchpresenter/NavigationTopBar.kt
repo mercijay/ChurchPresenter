@@ -1,11 +1,12 @@
 package org.churchpresenter.app.churchpresenter
 
 import androidx.compose.runtime.Composable
+import org.churchpresenter.strings.generated.resources.Res
 import androidx.compose.ui.input.key.KeyShortcut
 import androidx.compose.ui.window.FrameWindowScope
 import androidx.compose.ui.window.MenuBar
 import androidx.compose.ui.window.MenuBarScope
-import org.churchpresenter.strings.generated.resources.Res
+
 import org.churchpresenter.strings.generated.resources.language_arabic
 import org.churchpresenter.strings.generated.resources.language_belarusian
 import org.churchpresenter.strings.generated.resources.language_chinese
@@ -70,6 +71,7 @@ import org.churchpresenter.strings.generated.resources.open_converter
 import org.churchpresenter.strings.generated.resources.open_calendar_manager
 import org.churchpresenter.strings.generated.resources.open_song_library
 import org.churchpresenter.strings.generated.resources.menu_check_for_updates
+import org.churchpresenter.strings.generated.resources.menu_user_manual
 import org.churchpresenter.strings.generated.resources.menu_contact_us
 import org.churchpresenter.strings.generated.resources.menu_language
 import org.churchpresenter.strings.generated.resources.menu_customize_theme
@@ -131,6 +133,7 @@ fun FrameWindowScope.NavigationTopBar(
     onSongLibrary: () -> Unit = {},
     onCalendar: () -> Unit = {},
     onKeyboardShortcuts: () -> Unit = {},
+    onUserManual: () -> Unit = {},
     onCheckForUpdates: () -> Unit = {},
     onContactUs: () -> Unit = {},
     showDeveloperMenu: Boolean = false,
@@ -178,7 +181,7 @@ fun FrameWindowScope.NavigationTopBar(
             ZoomActions(onZoomIn, onZoomOut, onActualSize), ::accelerator)
         LanguageMenu(onLanguageChange)
         HelpMenu(helpLabel, helpMnemonic, ::accelerator, onGettingStarted, onShowHelper, onKeyboardShortcuts,
-            onHowToBlog, onTutorialVideos, onAbout, onHelp, onContactUs, onCheckForUpdates)
+            onHowToBlog, onTutorialVideos, onAbout, onHelp, onContactUs, onCheckForUpdates, onUserManual)
         if (showDeveloperMenu) {
             DeveloperMenu(
                 DeveloperDisplayToggles(
@@ -440,6 +443,7 @@ private fun MenuBarScope.HelpMenu(
     onHelp: () -> Unit,
     onContactUs: () -> Unit,
     onCheckForUpdates: () -> Unit,
+    onUserManual: () -> Unit,
 ) {
     Menu(label, mnemonic = mnemonic) {
         Item(stringResource(Res.string.menu_getting_started), onClick = onGettingStarted)
@@ -455,6 +459,8 @@ private fun MenuBarScope.HelpMenu(
         Item(stringResource(Res.string.menu_help), onClick = onHelp)
         Item(stringResource(Res.string.menu_contact_us), onClick = onContactUs)
         Item(stringResource(Res.string.menu_check_for_updates), onClick = onCheckForUpdates)
+        Separator()
+        Item(stringResource(Res.string.menu_user_manual), onClick = onUserManual)
     }
 }
 

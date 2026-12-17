@@ -1,0 +1,428 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ChurchPresenter User Manual</title>
+    <style>
+        @page {
+            margin: 1in;
+            size: letter;
+        }
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+            font-size: 11pt;
+            line-height: 1.6;
+            color: #1a1a1a;
+            max-width: 8.5in;
+            margin: 0 auto;
+            padding: 0 1in;
+        }
+        h1 { font-size: 24pt; margin-bottom: 0.2em; color: #1a1a1a; border-bottom: 2px solid #2563eb; padding-bottom: 0.2em; }
+        h2 { font-size: 16pt; margin-top: 1.5em; margin-bottom: 0.5em; color: #1e40af; border-bottom: 1px solid #dbeafe; padding-bottom: 0.2em; }
+        h3 { font-size: 13pt; margin-top: 1.2em; margin-bottom: 0.4em; color: #1e3a8a; }
+        h4 { font-size: 11pt; margin-top: 1em; margin-bottom: 0.3em; color: #1e40af; font-weight: 600; }
+        p { margin: 0.5em 0; }
+        ul, ol { margin: 0.5em 0; padding-left: 1.5em; }
+        li { margin: 0.25em 0; }
+        code { background: #f1f5f9; padding: 0.1em 0.3em; border-radius: 3px; font-family: "SF Mono", "Fira Code", "Consolas", monospace; font-size: 0.95em; }
+        pre { background: #0f172a; color: #e2e8f0; padding: 1em; border-radius: 6px; overflow-x: auto; font-family: "SF Mono", "Fira Code", "Consolas", monospace; font-size: 0.9em; line-height: 1.4; }
+        pre code { background: none; padding: 0; color: inherit; }
+        table { width: 100%; border-collapse: collapse; margin: 1em 0; font-size: 10pt; }
+        th, td { border: 1px solid #cbd5e1; padding: 0.4em 0.6em; text-align: left; }
+        th { background: #f8fafc; font-weight: 600; }
+        tr:nth-child(even) td { background: #f8fafc; }
+        a { color: #2563eb; text-decoration: none; }
+        a:hover { text-decoration: underline; }
+        .toc { background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 6px; padding: 1em 1.5em; margin: 1.5em 0; }
+        .toc ul { list-style: none; padding-left: 0; }
+        .toc li { margin: 0.2em 0; }
+        .toc a { color: #2563eb; }
+        .key-table td:first-child { font-family: "SF Mono", "Fira Code", "Consolas", monospace; font-weight: 600; }
+        .section-letter { font-size: 28pt; font-weight: 700; color: #2563eb; margin: 2em 0 0.5em; }
+        .section-title { font-size: 16pt; font-weight: 600; color: #1e40af; margin: 0 0 0.5em; }
+        hr { border: none; border-top: 1px solid #e2e8f0; margin: 2em 0; }
+        .note { background: #fef3c7; border-left: 4px solid #f59e0b; padding: 0.75em 1em; margin: 1em 0; border-radius: 0 4px 4px 0; }
+        .warning { background: #fee2e2; border-left: 4px solid #ef4444; padding: 0.75em 1em; margin: 1em 0; border-radius: 0 4px 4px 0; }
+        .tip { background: #dcfce7; border-left: 4px solid #22c55e; padding: 0.75em 1em; margin: 1em 0; border-radius: 0 4px 4px 0; }
+        @media print {
+            body { padding: 0; max-width: none; }
+            .toc { page-break-after: always; }
+            h2 { page-break-before: auto; page-break-after: avoid; }
+            h3 { page-break-after: avoid; }
+            table { page-break-inside: avoid; }
+            pre { page-break-inside: avoid; }
+            a { color: inherit; text-decoration: none; }
+        }
+    </style>
+</head>
+<body>
+    <h1>ChurchPresenter — Complete User Manual</h1>
+    <p><em>Everything a church needs to put words on the screen — songs, scripture, slides, video, captions and broadcast graphics — in one free, open-source desktop app for Windows, macOS and Linux.</em></p>
+    <hr>
+
+    <div class="toc">
+        <h2>Table of Contents</h2>
+        <ul>
+            <li><a href="#quick-start">Quick Start</a></li>
+            <li><a href="#a-z-reference">A–Z Reference</a>
+                <ul>
+                    <li><a href="#a--announcements--timers-f12">A — Announcements &amp; Timers (F12)</a></li>
+                    <li><a href="#b--bible--scripture-f6">B — Bible &amp; Scripture (F6)</a></li>
+                    <li><a href="#c--canvas-scene-composer">C — Canvas Scene Composer</a></li>
+                    <li><a href="#d--decklink--sdi--blackmagic">D — DeckLink / SDI / Blackmagic</a></li>
+                    <li><a href="#e--editor-songs">E — Editor (Songs)</a></li>
+                    <li><a href="#f--favorites--play-counts">F — Favorites &amp; Play Counts</a></li>
+                    <li><a href="#g--getting-started--guided-setup">G — Getting Started / Guided Setup</a></li>
+                    <li><a href="#h--help--keyboard-shortcuts">H — Help &amp; Keyboard Shortcuts</a></li>
+                    <li><a href="#i--images--slideshows-f8">I — Images &amp; Slideshows (F8)</a></li>
+                    <li><a href="#j--json--data-export">J — JSON / Data Export</a></li>
+                    <li><a href="#k--keyboard-driven-operation">K — Keyboard-Driven Operation</a></li>
+                    <li><a href="#l--lower-thirds-f11">L — Lower Thirds (F11)</a></li>
+                    <li><a href="#m--media-audiovideo-f10">M — Media (Audio/Video) (F10)</a></li>
+                    <li><a href="#n--ndi--omt-network-video">N — NDI &amp; OMT (Network Video)</a></li>
+                    <li><a href="#o--obs-studio--companion">O — OBS Studio &amp; Companion</a></li>
+                    <li><a href="#p--profiles--projection">P — Profiles &amp; Projection</a></li>
+                    <li><a href="#q--qa-audience-questions">Q — Q&amp;A (Audience Questions)</a></li>
+                    <li><a href="#r--reports--statistics-ccli">R — Reports &amp; Statistics (CCLI)</a></li>
+                    <li><a href="#s--songs--lyrics-f7">S — Songs &amp; Lyrics (F7)</a></li>
+                    <li><a href="#t--themes--customization">T — Themes &amp; Customization</a></li>
+                    <li><a href="#u--updates--reliability">U — Updates &amp; Reliability</a></li>
+                    <li><a href="#v--video-backgrounds">V — Video Backgrounds</a></li>
+                    <li><a href="#w--web-browser-f13">W — Web Browser (F13)</a></li>
+                    <li><a href="#x--cross-references-bible">X — Cross-References (Bible)</a></li>
+                    <li><a href="#y--your-schedule-drag--drop">Y — Your Schedule (Drag &amp; Drop)</a></li>
+                    <li><a href="#z--calendar-manager-tools--calendar">Z — Calendar Manager (Tools → Calendar)</a></li>
+                </ul>
+            </li>
+            <li><a href="#troubleshooting-quick-reference">Troubleshooting Quick Reference</a></li>
+            <li><a href="#file-locations-for-backupmigration">File Locations (for backup/migration)</a></li>
+            <li><a href="#getting-help">Getting Help</a></li>
+        </ul>
+    </div>
+
+    <hr>
+
+    <h2 id="quick-start">Quick Start</h2>
+    <ol>
+        <li><strong>Install</strong>: Download from <a href="https://churchpresenter.org">churchpresenter.org</a> or build from source (<code>./gradlew :composeApp:run</code>)</li>
+        <li><strong>First run</strong>: The Setup Wizard walks you through Bibles, songs, media folders, and output screens</li>
+        <li><strong>Set your song folder</strong>: Settings → Songs → <strong>Choose folder</strong> (required before saving songs)</li>
+        <li><strong>Pick your output screen(s)</strong>: Settings → Projection → assign each connected display a profile</li>
+    </ol>
+
+    <hr>
+
+    <h2 id="a-z-reference">A–Z Reference</h2>
+
+    <div class="section-letter">A</div>
+    <h3 class="section-title" id="a--announcements--timers-f12">Announcements &amp; Timers (F12)</h3>
+    <ul>
+        <li><strong>Text announcements</strong>: Type a message, pick position (9 anchor points), animation (fade, slide, scroll), colors, loop count</li>
+        <li><strong>Countdown timer</strong>: Duration (e.g., 5:00) or Clock mode (e.g., 10:30 AM) — custom colors, optional "Expired" message at zero</li>
+        <li><strong>Go Live / Clear</strong>: One click to put it on screen, one click to remove</li>
+        <li><strong>Add to Schedule</strong>: Save as a scheduled item for repeat use</li>
+        <li><strong>Stage Monitor</strong>: Send timer/announcement to the confidence screen</li>
+    </ul>
+
+    <div class="section-letter">B</div>
+    <h3 class="section-title" id="b--bible--scripture-f6">Bible &amp; Scripture (F6)</h3>
+    <ul>
+        <li><strong>Browse</strong>: 66 books, chapters, verses — click to put on screen</li>
+        <li><strong>Search</strong>: Whole Bible or current book; results show match context</li>
+        <li><strong>Multi-verse</strong>: Ctrl/Shift-click to select ranges</li>
+        <li><strong>Dual translation</strong>: Primary + secondary side-by-side or stacked</li>
+        <li><strong>Multi-translation</strong>: Stack any number of translations, each with its own style</li>
+        <li><strong>History</strong>: Jump back to recent passages</li>
+        <li><strong>Cross-references</strong>: See related verses, click to jump</li>
+        <li><strong>Strong's Dictionary</strong>: Hebrew/Greek words with definitions</li>
+        <li><strong>Download translations</strong>: 1,500+ translations in 1,000+ languages (eBible.org, Zefania) — one click install</li>
+        <li><strong>Auto-follow speech</strong>: Connect STT server → app listens for spoken references and stages/goes live automatically</li>
+    </ul>
+
+    <div class="section-letter">C</div>
+    <h3 class="section-title" id="c--canvas-scene-composer">Canvas Scene Composer</h3>
+    <ul>
+        <li><strong>Layered scenes</strong>: Images, text, video, shapes, gradients, clocks, QR codes, cameras, screen capture, NDI/OMT sources, web pages, Bible verses</li>
+        <li><strong>Dual layouts</strong>: One scene, two layouts (landscape + portrait) — each output draws the matching layout</li>
+        <li><strong>QR codes</strong>: URLs, WiFi, contact cards, email, SMS, etc.</li>
+    </ul>
+
+    <div class="section-letter">D</div>
+    <h3 class="section-title" id="d--decklink--sdi--blackmagic">DeckLink / SDI / Blackmagic</h3>
+    <ul>
+        <li><strong>Output</strong>: Drive DeckLink/SDI devices as outputs (fill + key for hardware keying)</li>
+        <li><strong>Input</strong>: Capture camera/decklink on Canvas</li>
+        <li><strong>ATEM integration</strong>: Upload lower thirds to ATEM media pool, drive upstream key on Go Live</li>
+    </ul>
+
+    <div class="section-letter">E</div>
+    <h3 class="section-title" id="e--editor-songs">Editor (Songs)</h3>
+    <ul>
+        <li><strong>New Song</strong>: <code>+</code> button in Songs tab → fills template (<code>[Verse 1]</code>, <code>[Chorus]</code>, etc.)</li>
+        <li><strong>Paste from Clipboard</strong>: Clipboard icon in Songs toolbar → paste web lyrics → first line = title, rest = lyrics, <code>Verse 1</code>/<code>Chorus:</code> lines become section headers automatically</li>
+        <li><strong>Chords</strong>: Type <code>[G]Amazing [C]grace</code> or use Chord Picker — transpose up/down semitones</li>
+        <li><strong>Sections</strong>: <code>[Verse 1]</code>, <code>{Chorus}</code>, <code>[Bridge]</code> — editor splits on these automatically</li>
+        <li><strong>Order</strong>: Drag sections in "In Order" pane to set play sequence</li>
+        <li><strong>Backgrounds</strong>: Per-song or per-section color/gradient/image/video/camera for full screen and lower third</li>
+        <li><strong>Save</strong>: Writes <code>.song</code> file to your library folder immediately (no restart)</li>
+    </ul>
+
+    <div class="section-letter">F</div>
+    <h3 class="section-title" id="f--favorites--play-counts">Favorites &amp; Play Counts</h3>
+    <ul>
+        <li><strong>Star songs</strong>: Click the star in the song list</li>
+        <li><strong>Play counts</strong>: Auto-tracked when a song goes live; shown in Songs tab and Statistics window</li>
+    </ul>
+
+    <div class="section-letter">G</div>
+    <h3 class="section-title" id="g--getting-started--guided-setup">Getting Started / Guided Setup</h3>
+    <ul>
+        <li><strong>Setup Wizard</strong>: First run → Bibles, songs, media, outputs</li>
+        <li><strong>Wick (Helper)</strong>: Help → Show Helper → tip of the day, points at buttons, does simple typed jobs ("make song background blue")</li>
+    </ul>
+
+    <div class="section-letter">H</div>
+    <h3 class="section-title" id="h--help--keyboard-shortcuts">Help &amp; Keyboard Shortcuts</h3>
+    <ul>
+        <li><strong>Help → Keyboard Shortcuts</strong>: Every action has a shortcut; all rebindable</li>
+        <li><strong>Help → Getting Started Tour</strong>: Interactive walkthrough of main tabs</li>
+        <li><strong>F-keys per tab</strong>: F6 Bible, F7 Songs, F8 Pictures, F9 Presentation, F10 Media, F11 Lower Third, F12 Announcements, F13 Web, F14 Canvas, F15 Q&A, F16 STT, F17 Dictionary, F18 Crossword</li>
+    </ul>
+
+    <div class="section-letter">I</div>
+    <h3 class="section-title" id="i--images--slideshows-f8">Images &amp; Slideshows (F8)</h3>
+    <ul>
+        <li><strong>Folder-based</strong>: Point to a folder → crossfade/fade/slide transitions, auto-advance, loop</li>
+        <li><strong>Hide slides</strong>: Eye icon on any tile → skipped in auto-advance, still clickable on purpose</li>
+        <li><strong>Thumbnails</strong>: Schedule → Show thumbnails for picture previews</li>
+    </ul>
+
+    <div class="section-letter">J</div>
+    <h3 class="section-title" id="j--json--data-export">JSON / Data Export</h3>
+    <ul>
+        <li><strong>Schedule</strong>: Export run of show as PDF (Calendar Manager)</li>
+        <li><strong>Statistics</strong>: CCLI CSV/Excel export (Statistics window)</li>
+        <li><strong>Q&amp;A session</strong>: Export approved questions with votes</li>
+        <li><strong>Settings</strong>: Export/import entire configuration (portable settings)</li>
+    </ul>
+
+    <div class="section-letter">K</div>
+    <h3 class="section-title" id="k--keyboard-driven-operation">Keyboard-Driven Operation</h3>
+    <p>All shortcuts rebindable. Key ones:</p>
+    <table class="key-table">
+        <thead>
+            <tr><th>Action</th><th>Default</th></tr>
+        </thead>
+        <tbody>
+            <tr><td>Go Live (Songs/Bible)</td><td>Enter / Space</td></tr>
+            <tr><td>Next section/verse</td><td>↓ / →</td></tr>
+            <tr><td>Previous section/verse</td><td>↑ / ←</td></tr>
+            <tr><td>Next line (line mode)</td><td>→</td></tr>
+            <tr><td>Previous line</td><td>←</td></tr>
+            <tr><td>Clear screen</td><td>Escape</td></tr>
+            <tr><td>Search focus</td><td>Ctrl+F</td></tr>
+            <tr><td>New Song</td><td>Ctrl+N</td></tr>
+        </tbody>
+    </table>
+
+    <div class="section-letter">L</div>
+    <h3 class="section-title" id="l--lower-thirds-f11">Lower Thirds (F11)</h3>
+    <ul>
+        <li><strong>Lottie animations</strong>: Drop a folder of <code>.json</code> Lottie files → all listed, ready to Go Live</li>
+        <li><strong>Generator</strong>: Built-in Lottie generator — design animated lower thirds without After Effects</li>
+        <li><strong>Text shaping</strong>: Auto / Whole lines / Letter-by-letter (for Tamil, Arabic, Hindi, Thai, etc.)</li>
+        <li><strong>Bible Band</strong>: Animated scripture band — types, scrolls, fades per verse</li>
+        <li><strong>Stage Monitor</strong>: Send lower thirds to confidence screen</li>
+        <li><strong>ATEM upload</strong>: One tap to ATEM media pool with timed upstream key</li>
+    </ul>
+
+    <div class="section-letter">M</div>
+    <h3 class="section-title" id="m--media-audiovideo-f10">Media (Audio/Video) (F10)</h3>
+    <ul>
+        <li><strong>Local files &amp; streams</strong>: HTTP, RTSP, etc. (powered by VLC)</li>
+        <li><strong>Transport controls</strong>: Play, pause, seek, volume, mute, audio device picker</li>
+        <li><strong>Background audio</strong>: Music continues while switching tabs</li>
+        <li><strong>Per-screen scaling</strong>: Fit / Fill / Stretch per output profile</li>
+        <li><strong>Subtitles</strong>: SRT/WebVTT styled per screen (Profiles → Subtitles)</li>
+    </ul>
+
+    <div class="section-letter">N</div>
+    <h3 class="section-title" id="n--ndi--omt-network-video">NDI &amp; OMT (Network Video)</h3>
+    <ul>
+        <li><strong>NDI Output</strong>: Send live content as NDI source (alpha mode = real transparency for lower thirds)</li>
+        <li><strong>NDI Input</strong>: Receive NDI sources on Canvas (camera, graphics, overflow room)</li>
+        <li><strong>OMT Output</strong>: Open-source alternative to NDI — alpha mode with real transparency</li>
+        <li><strong>OMT Input</strong>: Receive OMT sources on Canvas</li>
+        <li><strong>Both ship with the app</strong> — no separate install (NDI needs free NDI Runtime)</li>
+    </ul>
+
+    <div class="section-letter">O</div>
+    <h3 class="section-title" id="o--obs-studio--companion">OBS Studio &amp; Companion</h3>
+    <ul>
+        <li><strong>OBS Auto-switch</strong>: Map content types → OBS scenes; ChurchPresenter switches OBS as you Go Live</li>
+        <li><strong>Bitfocus Companion</strong>: Stream Deck buttons for lower thirds, ATEM keys, any content — native Companion Satellite with live status</li>
+    </ul>
+
+    <div class="section-letter">P</div>
+    <h3 class="section-title" id="p--profiles--projection">Profiles &amp; Projection (Settings → Projection)</h3>
+    <ul>
+        <li><strong>Output profiles</strong>: Named, reusable — each output follows one profile</li>
+        <li><strong>Linked profiles</strong>: Overflow room = Sanctuary + smaller font (inherits, shows source, one-click revert)</li>
+        <li><strong>Per-translation/language styling</strong>: Set base look, then override one translation or song language</li>
+        <li><strong>Preview panel</strong>: Drag margins, position, width, text size, band height on the picture</li>
+        <li><strong>Text boxes</strong>: Give any text element its own box — drag/resize on preview, text shrinks/fits/spills</li>
+        <li><strong>Profile sets</strong>: Save which profile every output uses under a name; one-click restore</li>
+        <li><strong>Browser Source output</strong>: Transparent OBS-ready overlay with true alpha, crossfaded switching</li>
+    </ul>
+
+    <div class="section-letter">Q</div>
+    <h3 class="section-title" id="q--qa-audience-questions">Q&amp;A (Audience Questions)</h3>
+    <ul>
+        <li><strong>QR code</strong>: Congregation scans → submits questions from phone</li>
+        <li><strong>Moderation</strong>: Approve/deny/sort/queue before going live</li>
+        <li><strong>Voting</strong>: Upvote approved questions</li>
+        <li><strong>Public access</strong>: Optional — ask over mobile data without WiFi</li>
+        <li><strong>Styled per screen</strong>: Each output profile sets question/QR look</li>
+    </ul>
+
+    <div class="section-letter">R</div>
+    <h3 class="section-title" id="r--reports--statistics-ccli">Reports &amp; Statistics (CCLI)</h3>
+    <ul>
+        <li><strong>Songs tab</strong>: Every song played, with CCLI numbers from your library</li>
+        <li><strong>Bible tab</strong>: Every verse shown</li>
+        <li><strong>Activity tab</strong>: Timeline of what went live when</li>
+        <li><strong>Periods</strong>: Last 3/6/12 months, any year, all time, custom range</li>
+        <li><strong>CCLI export</strong>: Date-filtered CSV/Excel for license reporting</li>
+        <li><strong>Cleanup</strong>: Remove single entry or clear period (asks first)</li>
+    </ul>
+
+    <div class="section-letter">S</div>
+    <h3 class="section-title" id="s--songs--lyrics-f7">Songs &amp; Lyrics (F7)</h3>
+    <ul>
+        <li><strong>Library</strong>: Unlimited songs, unlimited songbooks, folder-based indexing</li>
+        <li><strong>Search</strong>: Title/number — contains, starts-with, exact, phrase; category &amp; songbook filters</li>
+        <li><strong>Bilingual</strong>: Primary + secondary side-by-side or stacked; switch on the fly</li>
+        <li><strong>Display modes</strong>: Per-line or per-section; optional title slides</li>
+        <li><strong>Section order</strong>: Custom play sequence per song (drag in editor)</li>
+        <li><strong>Favorites</strong>: Star songs; filter by favorites</li>
+        <li><strong>Converter</strong>: Import from SongBeamer, OpenLP, OpenSong, FreeShow, Free Worship, EasySlides, Quelea, VideoPsalm, SoftProjector, PDF/Word/PPTX/Keynote</li>
+        <li><strong>Song Library Manager</strong> (Tools → Song Library): Editable grid — bulk edit, renumber, move songbooks, compare translations side-by-side</li>
+    </ul>
+
+    <div class="section-letter">T</div>
+    <h3 class="section-title" id="t--themes--customization">Themes &amp; Customization</h3>
+    <ul>
+        <li><strong>9 built-in themes</strong>: Light, Dark, System, plus 6 accent themes</li>
+        <li><strong>Customize Theme</strong> (View → Customize Theme): Build palette from one accent color on light/dark base; set background, text, secondary, selection, success, warning, error colors; font, text size, list margin (Normal/Thin/Thinner)</li>
+        <li><strong>Interface zoom</strong>: Ctrl+= / Ctrl+- / Ctrl+0 (80%–200%); output screens unaffected</li>
+        <li><strong>Tabs your way</strong>: Icons, labels, or both; custom margin</li>
+    </ul>
+
+    <div class="section-letter">U</div>
+    <h3 class="section-title" id="u--updates--reliability">Updates &amp; Reliability</h3>
+    <ul>
+        <li><strong>Auto-update checks</strong>: Background, prompts when ready</li>
+        <li><strong>Crash recovery</strong>: Restart → recovers open schedule, tab, selection</li>
+        <li><strong>Launch at login</strong>: Optional (Settings → General)</li>
+    </ul>
+
+    <div class="section-letter">V</div>
+    <h3 class="section-title" id="v--video-backgrounds">Video Backgrounds</h3>
+    <ul>
+        <li><strong>Looping video</strong>: Per-song, per-section, or profile default</li>
+        <li><strong>Stock search</strong>: Pexels/Pixabay search inside app (free API key) + preloaded offline backgrounds</li>
+    </ul>
+
+    <div class="section-letter">W</div>
+    <h3 class="section-title" id="w--web-browser-f13">Web Browser (F13)</h3>
+    <ul>
+        <li><strong>Live websites</strong>: Any URL with bookmarks, navigation, zoom, typing into pages</li>
+        <li><strong>Bookmarks</strong>: Save frequently used pages</li>
+        <li><strong>Browser Source output</strong>: Transparent overlay for OBS</li>
+    </ul>
+
+    <div class="section-letter">X</div>
+    <h3 class="section-title" id="x--cross-references-bible">Cross-References (Bible)</h3>
+    <ul>
+        <li>Click cross-reference button on any verse → list of related passages → click to jump</li>
+    </ul>
+
+    <div class="section-letter">Y</div>
+    <h3 class="section-title" id="y--your-schedule-drag--drop">Your Schedule (Drag &amp; Drop)</h3>
+    <ul>
+        <li><strong>Build service</strong>: Drag songs, scripture, slides, media, lower thirds, announcements, websites into Schedule</li>
+        <li><strong>Labels</strong>: Color-coded section dividers (Worship, Sermon, Announcements)</li>
+        <li><strong>Notes</strong>: Per-item notes (visible only in Schedule)</li>
+        <li><strong>Thumbnails</strong>: Pictures/slides/videos show first frame</li>
+        <li><strong>Live badge</strong>: Highlight live item → red "LIVE" badge; "Left off" bar after</li>
+        <li><strong>Progress</strong>: Done rows greyed; Reset progress clears it</li>
+        <li><strong>Autosave + crash recovery</strong>: Pick up exactly where you left off</li>
+        <li><strong>Browser view</strong>: Others on network watch schedule live (read-only, no controls)</li>
+    </ul>
+
+    <div class="section-letter">Z</div>
+    <h3 class="section-title" id="z--calendar-manager-tools--calendar">Calendar Manager (Tools → Calendar)</h3>
+    <ul>
+        <li><strong>Month grid</strong>: Every planned service with its own run of show</li>
+        <li><strong>Automated rows</strong>: Start on time / after previous / at offset / repeat / blank outputs at end</li>
+        <li><strong>Templates</strong>: Save service as template → reuse</li>
+        <li><strong>Phone sync</strong>: Pair phone via QR → sees services, run of show, songbooks (end-to-end encrypted)</li>
+        <li><strong>PDF export</strong>: Print run of show</li>
+        <li><strong>Planning Center import</strong>: Bring PCO plan's songs, media, order straight into Schedule (matched against your library)</li>
+    </ul>
+
+    <hr>
+
+    <h2 id="troubleshooting-quick-reference">Troubleshooting Quick Reference</h2>
+    <table>
+        <thead>
+            <tr><th>Problem</th><th>Fix</th></tr>
+        </thead>
+        <tbody>
+            <tr><td>Save button grayed out in New Song</td><td>Settings → Songs → Choose folder first</td></tr>
+            <tr><td>Nothing on second monitor</td><td>Settings → Projection → assign display to a profile; or <code>CHURCHPRESENTER_FORCE_DEV_WINDOW=true</code> for dev window</td></tr>
+            <tr><td>Camera not showing</td><td>Settings → Projection → Camera Capture → pick bundled ffmpeg or your own</td></tr>
+            <tr><td>NDI not working</td><td>Install free NDI Runtime; Settings → Projection → NDI → enable</td></tr>
+            <tr><td>Chords not transposing</td><td>Editor → Chord Picker → transpose buttons; Save keeps new key</td></tr>
+            <tr><td>Bible download fails</td><td>Check internet; some translations require copyright acceptance</td></tr>
+            <tr><td>Schedule won't load</td><td>File → Open Schedule → pick <code>.schedule</code> file; or Calendar → Load into Schedule</td></tr>
+            <tr><td>Lyrics not splitting into sections</td><td>Use <code>[Verse 1]</code>, <code>{Chorus}</code>, <code>[Bridge]</code> bracketed headers in editor or pasted text</td></tr>
+        </tbody>
+    </table>
+
+    <hr>
+
+    <h2 id="file-locations-for-backupmigration">File Locations (for backup/migration)</h2>
+    <table>
+        <thead>
+            <tr><th>Data</th><th>Location</th></tr>
+        </thead>
+        <tbody>
+            <tr><td>Settings</td><td><code>~/.churchpresenter/settings.json</code></td></tr>
+            <tr><td>Song library</td><td>Folder you chose in Settings → Songs</td></tr>
+            <tr><td>Bible translations</td><td><code>~/.churchpresenter/bibles/</code></td></tr>
+            <tr><td>Crash reports</td><td><code>~/.churchpresenter/crash-reports/</code></td></tr>
+            <tr><td>Bible STT logs</td><td><code>~/.churchpresenter/bible-stt-logs/</code></td></tr>
+            <tr><td>Custom themes</td><td><code>~/.churchpresenter/theme/</code></td></tr>
+        </tbody>
+    </table>
+
+    <hr>
+
+    <h2 id="getting-help">Getting Help</h2>
+    <ul>
+        <li><strong>Help → Keyboard Shortcuts</strong> — searchable, rebindable</li>
+        <li><strong>Help → Getting Started Tour</strong> — interactive</li>
+        <li><strong>Help → Show Helper (Wick)</strong> — tips, button finder, typed commands</li>
+        <li><strong>Documentation</strong>: <a href="https://churchpresenter.org">churchpresenter.org</a></li>
+        <li><strong>GitHub Issues</strong>: <a href="https://github.com/ChurchPresenter/ChurchPresenter/issues">github.com/ChurchPresenter/ChurchPresenter/issues</a></li>
+        <li><strong>Source</strong>: <a href="https://github.com/ChurchPresenter/ChurchPresenter">github.com/ChurchPresenter/ChurchPresenter</a> — free, open-source (GPL v3)</li>
+    </ul>
+
+    <hr>
+    <p style="text-align: center; color: #64748b; margin-top: 2em;">
+        <em>ChurchPresenter — Distraction-free worship presentation software. Built by the church, for the church.</em>
+    </p>
+</body>
+</html>

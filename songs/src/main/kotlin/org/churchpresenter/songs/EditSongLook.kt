@@ -81,7 +81,7 @@ internal fun SongLookCard(state: EditSongState, appSettings: AppSettings, profil
     val lowerThird = profile?.isLowerThird == true
     val own = state.textOverrides
     fun edit(change: (SongTextOverrides) -> SongTextOverrides) {
-        state.textOverrides = change(state.textOverrides)
+        state.editTextOverrides(change(state.textOverrides))
     }
     Column(
         modifier = Modifier

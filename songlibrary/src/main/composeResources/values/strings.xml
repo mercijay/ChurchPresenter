@@ -32,6 +32,11 @@
     <string name="column_duration">Duration</string>
     <string name="edit_song">Edit song</string>
     <string name="delete_song">Delete song</string>
+    <string name="duplicate_song">Duplicate song</string>
+    <string name="export_selected">Export selected</string>
+    <string name="export_select_folder">Choose a folder to copy the %1$s selected song files into.</string>
+    <string name="export_copied">Copied %1$s songs to %2$s</string>
+    <string name="export_failed">%1$s songs could not be copied: %2$s</string>
     <string name="empty_title">No songs match your filters</string>
     <string name="reset_filters">Reset filters</string>
     <string name="library_empty">This library has no songs yet</string>

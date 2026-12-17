@@ -69,7 +69,10 @@ import kotlinx.coroutines.flow.MutableSharedFlow
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
+import org.churchpresenter.helper.HelperActionExecutor
 import org.churchpresenter.helper.HelperState
+import org.churchpresenter.helper.action.GuideTour
+import org.churchpresenter.helper.action.HelperAction
 import org.churchpresenter.sharedui.models.Tabs
 import java.awt.Rectangle
 
@@ -189,6 +192,12 @@ internal class AppRootState(
     // The helper lamp: its conversation, the tab the main screen is on (so "make it bigger" knows
     // what "it" is), and the one thing it asks of the main screen that no remote flow already does.
     val helperState = HelperState(onUsed = { UsageEvents.recordOncePerRun(UsageEvent.WICK_USED) })
+
+    /** Shows the Getting Started tour: walks a new volunteer through the main screen. */
+    internal fun showGettingStartedTour() {
+        val executor = AppHelperExecutor(this)
+        helperState.run(HelperAction.Highlight(GettingStartedTour.tour), executor)
+    }
     var helperCurrentTab by mutableStateOf<Tabs?>(null)
 
     // How many songs the library loaded, or null before it has — "empty" only once it has looked.

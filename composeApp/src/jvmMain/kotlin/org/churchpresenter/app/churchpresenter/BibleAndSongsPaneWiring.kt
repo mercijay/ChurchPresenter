@@ -11,6 +11,7 @@ import org.churchpresenter.statistics.asDurationRow
 import org.churchpresenter.presenter.titleSlideSection
 import org.churchpresenter.app.churchpresenter.tabs.AppSongEditor
 import org.churchpresenter.songs.SongPlayCounts
+import org.churchpresenter.songs.createSong
 import androidx.compose.runtime.remember
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.runtime.Composable
@@ -74,7 +75,13 @@ internal fun MainDesktopScope.SongsTabPane() {
             }
         },
         titleSlideFor = ::titleSlideSection,
-        songEditor = { request -> AppSongEditor(request, theme, appSettings) },
+        songEditor = { request ->
+            AppSongEditor(
+                request = request,
+                theme = theme,
+                appSettings = appSettings,
+            )
+        },
         onSettingsChange = onSettingsChange,
         // The song folder is on the System page, which is the one Settings opens on.
         onOpenSettings = onShowSettings,

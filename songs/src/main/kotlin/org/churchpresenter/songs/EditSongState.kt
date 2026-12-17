@@ -17,11 +17,13 @@ import org.churchpresenter.sharedui.utils.UsageEvents
 import org.churchpresenter.songchords.ChordTransposer
 import org.churchpresenter.songchords.SecondVoice
 import org.churchpresenter.core.models.songs.SongTextOverrides
+import java.util.ArrayDeque
 
 private const val BPM_MAX_DIGITS = 3
 private const val CAPO_MAX_DIGITS = 2
 internal const val MAX_BPM = 300
 internal const val MAX_CAPO = 12
+private const val MAX_HISTORY = 50
 
 /**
  * One language of the song as it is being typed.
@@ -136,6 +138,115 @@ internal class EditSongState(private val song: SongItem) {
         private set
     private var transposeRecorded = false
 
+    /** Undo/redo history: snapshots of the editable fields, capped so memory stays bounded. */
+    private val undoStack = ArrayDeque<EditSongSnapshot>()
+    private val redoStack = ArrayDeque<EditSongSnapshot>()
+
+    /** Everything undo has to restore as it stands now. */
+    private fun snapshot(): EditSongSnapshot = EditSongSnapshot(
+        number = number,
+        title = title,
+        songbook = songbook,
+        tune = tune,
+        author = author,
+        composer = composer,
+        ccli = ccli,
+        alias = alias,
+        notes = notes,
+        sectionNotes = sectionNotes,
+        order = order,
+        lyrics = lyrics,
+        translations = translations.map { it.copy() },
+        visibleTranslations = visibleTranslations,
+        pane = pane,
+        backgroundScope = backgroundScope,
+        background = background,
+        lowerThirdBackground = lowerThirdBackground,
+        textOverrides = textOverrides,
+        songKey = songKey,
+        transposed = transposed,
+    )
+
+    /** Pushes a snapshot before the next change, so undo can take the song back to it. */
+    private fun pushSnapshot() {
+        if (undoStack.isFull) undoStack.removeFirst()
+        undoStack.addLast(snapshot())
+        redoStack.clear()
+    }
+
+    /** Reverts to the previous snapshot, if any. */
+    fun undo() {
+        if (undoStack.isEmpty()) return
+        if (redoStack.isFull) redoStack.removeFirst()
+        redoStack.addLast(snapshot())
+        applySnapshot(undoStack.removeLast())
+        UsageEvents.record(UsageEvent.SONG_UNDO)
+    }
+
+    /** Re-applies the last undone snapshot, if any. */
+    fun redo() {
+        if (redoStack.isEmpty()) return
+        if (undoStack.isFull) undoStack.removeFirst()
+        undoStack.addLast(snapshot())
+        applySnapshot(redoStack.removeLast())
+        UsageEvents.record(UsageEvent.SONG_REDO)
+    }
+
+    /** Whether undo is available. */
+    val canUndo: Boolean get() = undoStack.isNotEmpty()
+
+    /** Whether redo is available. */
+    val canRedo: Boolean get() = redoStack.isNotEmpty()
+
+    /** Tracked setters for fields edited directly from the UI. */
+    fun editNumber(value: String) { pushSnapshot(); number = value }
+    fun editSongbook(value: String) { pushSnapshot(); songbook = value }
+    fun editTune(value: String) { pushSnapshot(); tune = value }
+    fun editAuthor(value: String) { pushSnapshot(); author = value }
+    fun editComposer(value: String) { pushSnapshot(); composer = value }
+    fun editCcli(value: String) { pushSnapshot(); ccli = value }
+    fun editAlias(value: String) { pushSnapshot(); alias = value }
+    fun editNotes(value: String) { pushSnapshot(); notes = value }
+    fun editSectionNotes(value: Map<String, String>) { pushSnapshot(); sectionNotes = value }
+    fun editOrder(value: List<String>) { pushSnapshot(); order = value }
+    fun editBackground(value: SongBackground) { pushSnapshot(); background = value }
+    fun editLowerThirdBackground(value: SongBackground) { pushSnapshot(); lowerThirdBackground = value }
+    fun editTextOverrides(value: SongTextOverrides) { pushSnapshot(); textOverrides = value }
+    fun editVisibleTranslations(value: Int) { pushSnapshot(); visibleTranslations = value }
+
+    // Which pane and background scope are open is what the editor is looking at, not an edit to the
+    // song, so switching them stays out of undo history. The snapshot still carries both, so undo
+    // takes the view back to where the change was made.
+    fun editBackgroundScope(value: Int) { backgroundScope = value }
+    fun editPane(value: Int) { pane = value }
+
+    private fun applySnapshot(snapshot: EditSongSnapshot) {
+        number = snapshot.number
+        title = snapshot.title
+        titleManuallyEdited = snapshot.title.isNotBlank()
+        songbook = snapshot.songbook
+        tune = snapshot.tune
+        author = snapshot.author
+        composer = snapshot.composer
+        ccli = snapshot.ccli
+        alias = snapshot.alias
+        notes = snapshot.notes
+        sectionNotes = snapshot.sectionNotes
+        order = snapshot.order
+        lyrics = snapshot.lyrics
+        translations = snapshot.translations
+        visibleTranslations = snapshot.visibleTranslations
+        pane = snapshot.pane.coerceIn(0, snapshot.visibleTranslations)
+        backgroundScope = snapshot.backgroundScope
+        background = snapshot.background
+        lowerThirdBackground = snapshot.lowerThirdBackground
+        textOverrides = snapshot.textOverrides
+        songKey = snapshot.songKey
+        transposed = snapshot.transposed
+    }
+
+    private val ArrayDeque<EditSongSnapshot>.isFull: Boolean get() = size >= MAX_HISTORY
+
     /** The song book the song had when it was opened, which cancelling a new book goes back to. */
     val originalSongbook: String get() = song.songbook
 
@@ -143,11 +254,13 @@ internal class EditSongState(private val song: SongItem) {
     val paneValue: TextFieldValue get() = if (pane == 0) lyrics else translations[pane - 1].lyrics
 
     fun editTitle(value: String) {
+        pushSnapshot()
         title = value
         titleManuallyEdited = value.isNotBlank()
     }
 
     fun editTranslationTitle(slot: Int, value: String) {
+        pushSnapshot()
         translations = translations.mapIndexed { index, draft ->
             if (index == slot) draft.copy(title = value) else draft
         }
@@ -163,12 +276,14 @@ internal class EditSongState(private val song: SongItem) {
 
     /** Opens a tab for one more language and switches to it. */
     fun addTranslationPane() {
+        pushSnapshot()
         visibleTranslations += 1
         pane = visibleTranslations
     }
 
     /** Moves the chord palette's key by [delta] semitones without touching the lyrics. */
     fun stepKey(delta: Int) {
+        pushSnapshot()
         val pitch = (ChordTransposer.pitchOf(songKey) ?: 0) + delta
         songKey = ChordTransposer.nameOf(pitch, ChordTransposer.prefersFlats(pitch))
     }
@@ -176,6 +291,7 @@ internal class EditSongState(private val song: SongItem) {
     // Rewrites the chords of every language at once — a translation is sung to the same chords —
     // and moves the palette's key with them.
     fun transposeBy(delta: Int) {
+        pushSnapshot()
         val pitch = (ChordTransposer.pitchOf(songKey) ?: 0) + delta
         val flats = ChordTransposer.prefersFlats(pitch)
         lyrics = transposeValue(lyrics, delta, flats)
@@ -189,6 +305,9 @@ internal class EditSongState(private val song: SongItem) {
     }
 
     fun setPaneValue(value: TextFieldValue) {
+        // A cursor or selection move changes the TextFieldValue but not the song, and must not fill
+        // the undo stack with steps that look like they did nothing.
+        if (value.text != paneValue.text) pushSnapshot()
         if (pane > 0) {
             translations = translations.mapIndexed { index, draft ->
                 if (index == pane - 1) draft.copy(lyrics = value) else draft
@@ -211,6 +330,7 @@ internal class EditSongState(private val song: SongItem) {
      * song's own at 0, otherwise the section at `scope - 1`, which is written into the lyrics.
      */
     fun setBackground(scope: Int, next: SongBackground, lowerThird: Boolean) {
+        pushSnapshot()
         when {
             scope != 0 -> lyrics = lyrics.withSectionBackgroundAt(
                 scope - 1,
@@ -250,6 +370,32 @@ internal class EditSongState(private val song: SongItem) {
         extraHeader = song.extraHeader,
     ).withTranslations(translations.map { it.toTranslation() })
 }
+
+/** A snapshot of every editable field, used for undo/redo. */
+@Stable
+private data class EditSongSnapshot(
+    val number: String,
+    val title: String,
+    val songbook: String,
+    val tune: String,
+    val author: String,
+    val composer: String,
+    val ccli: String,
+    val alias: String,
+    val notes: String,
+    val sectionNotes: Map<String, String>,
+    val order: List<String>,
+    val lyrics: TextFieldValue,
+    val translations: List<TranslationDraft>,
+    val visibleTranslations: Int,
+    val pane: Int,
+    val backgroundScope: Int,
+    val background: SongBackground,
+    val lowerThirdBackground: SongBackground,
+    val textOverrides: SongTextOverrides,
+    val songKey: String,
+    val transposed: Int,
+)
 
 /**
  * Tempo and capo as they are being typed: blank rather than "0" when unset, since 0 is the off

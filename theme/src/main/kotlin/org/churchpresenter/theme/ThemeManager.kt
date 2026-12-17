@@ -20,6 +20,7 @@ enum class ThemeMode {
     STUDIO,
     SLATE,
     SAND,
+    SANCTUARY,
     PLUM,
 
     /** Generated from the user's own accent — see [ThemeCustomization] and [customColorScheme]. */

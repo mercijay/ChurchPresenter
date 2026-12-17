@@ -361,7 +361,7 @@ private fun SongsTabController.SongLyricsSide(row: RowScope) = with(row) {
             onSettingsChange { s -> s.withPanelLanguageShown(slot, shown) }
         },
         library = SongLibraryActions(
-            onChooseFolder = { folder ->
+            onChooseFolder = { folder: String ->
                 libraryJustLoaded = true
                 onSettingsChange { s -> s.copy(songSettings = s.songSettings.copy(storageDirectory = folder)) }
             },
@@ -415,18 +415,22 @@ internal fun SongsTabController.SongEditorDialogs() {
     )
 
     // New Song Dialog -- in the song book the last new song went into, while that book is still
-    // there; otherwise at the top of the songs folder.
+    // there; otherwise at the top of the songs folder. A paste opens the same editor filled in with
+    // what was on the clipboard, to be checked and saved like any other new song.
     val lastSongbook = appSettings.newSongSongbook
     val songbooks = viewModel.songbooks.value
-    val newSongTemplate = remember(dialogs.creatingNew) {
-        val templateLyrics = listOf("[Verse 1]", "", "", "[Chorus]", "", "", "[Verse 2]", "", "", "[Verse 3]", "", "")
-        SongItem(
-            number = "",
-            title = "",
-            songbook = lastSongbook.takeIf { it in songbooks }.orEmpty(),
-            lyrics = templateLyrics,
-            secondaryLyrics = templateLyrics
-        )
+    val pastedTemplate = dialogs.newSongTemplate
+    val newSongTemplate = remember(dialogs.creatingNew, pastedTemplate) {
+        pastedTemplate ?: run {
+            val templateLyrics = listOf("[Verse 1]", "", "", "[Chorus]", "", "", "[Verse 2]", "", "", "[Verse 3]", "", "")
+            SongItem(
+                number = "",
+                title = "",
+                songbook = lastSongbook.takeIf { it in songbooks }.orEmpty(),
+                lyrics = templateLyrics,
+                secondaryLyrics = templateLyrics
+            )
+        }
     }
     songEditor(
         SongEditorRequest(

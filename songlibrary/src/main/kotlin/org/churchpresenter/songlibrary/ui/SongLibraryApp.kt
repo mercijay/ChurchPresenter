@@ -93,6 +93,7 @@ fun SongLibraryApp(
                 // directly, which is what the grid is for.
                 onCompareRow = { state.comparing = it.sourceFile },
                 onEditRow = songEditor?.let { { song: SongItem -> state.editing = song.sourceFile } },
+                onDuplicateRow = { song -> scope.launch { state.duplicateSong(song.sourceFile, io) } },
                 onDeleteRow = { pendingDelete = listOf(it) },
                 onNewBook = { newBookOpen = true },
             )
